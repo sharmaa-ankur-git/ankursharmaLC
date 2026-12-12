@@ -1,21 +1,16 @@
 class Solution:
     def permute(self, nums: list[int]) -> list[list[int]]:
         result=[]
-        used=[False]*len(nums)
-        
         def backtrack(current):
             if len(current)==len(nums):
                 result.append(current[:])
                 return
-            
-            for i in range(len(nums)):
-                if used[i]:
+            for num in nums:
+                if num in current:
                     continue
-                used[i]=True
-                current.append(nums[i])
+                current.append(num)
                 backtrack(current)
                 current.pop()
-                used[i]=False  
         backtrack([])
         return result
-        
+            
